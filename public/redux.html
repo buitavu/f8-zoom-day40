@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/redux/4.2.1/redux.js"></script>
+  </head>
+  <body>
+    <h2>Redux demo</h2>
+
+    <p id="couter">Couter</p>
+    <button id="up">Increase</button>
+    <button id="down">Decrease</button>
+    <button id="reset">Reset</button>
+    <button id="remove">Remove Listener</button>
+
+    <script type="module">
+      import createStore from "./redux.js";
+      const couterElement = document.querySelector("#couter");
+      const upElement = document.querySelector("#up");
+      const downElement = document.querySelector("#down");
+      const resetElement = document.querySelector("#reset");
+      const removeElement = document.querySelector("#remove");
+
+      const innitValue = 0;
+
+      function reducer(state, action) {
+        console.log(state, action);
+
+        switch (action.type) {
+          case "up":
+            return state + 1;
+          case "down":
+            return state - 1;
+          case "reset":
+            return (state = 0);
+          default:
+            return state;
+        }
+      }
+
+      const store = createStore(reducer, innitValue);
+
+      upElement.addEventListener("click", () => {
+        store.dispatch({
+          type: "up",
+        });
+      });
+
+      downElement.addEventListener("click", () => {
+        store.dispatch({
+          type: "down",
+        });
+      });
+      resetElement.addEventListener("click", () => {
+        store.dispatch({
+          type: "reset",
+        });
+      });
+
+      function render() {
+        couterElement.textContent = store.getState();
+      }
+      render();
+
+      const unsubscribe = store.subscribe(render);
+      // render();
+      removeElement.addEventListener("click", () => {
+        unsubscribe();
+      });
+    </script>
+  </body>
+</html>
